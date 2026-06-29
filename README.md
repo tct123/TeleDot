@@ -22,6 +22,6 @@ You can control the teleprompter using a connected Bluetooth keyboard/remote:
 ### Send with NeoVim
 You can copy your active file from your buffer directly to the Teledot application with [this lua snippet](neovim.lua).
 
-## Support me and this project
+## Support me and Teledot
 - [My Ko-fi page](https://ko-fi.com/voylin);
 - [My Patreon page](https://patreon.com/voylin)
