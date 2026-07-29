@@ -20,3 +20,4 @@ android-keystores/
 
 *.zip
 /src/android
+/bin
