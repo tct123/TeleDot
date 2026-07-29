@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvjebqos5r0hn"
-path="res://.godot/imported/icon_delete.svg-75a5640ba0788b762378f5d55b672135.ctex"
+uid="uid://d075rip0f06lo"
+path="res://.godot/imported/icon_edit.svg-4f1f21e6a3b22b15cbab863b660cfc49.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icon_delete.svg"
-dest_files=["res://.godot/imported/icon_delete.svg-75a5640ba0788b762378f5d55b672135.ctex"]
+source_file="res://icons/icon_edit.svg"
+dest_files=["res://.godot/imported/icon_edit.svg-4f1f21e6a3b22b15cbab863b660cfc49.ctex"]
 
 [params]
 
