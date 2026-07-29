@@ -1,14 +1,11 @@
 extends Node
 
-
 signal scripts_updated
-
+signal script_received(script_index: int)
 
 const PATH: String = "user://scripts"
 
-
 var scripts: Array[PackedStringArray] = [] ## [[Title, Text], ...]
-
 
 
 func _ready() -> void:
@@ -20,30 +17,20 @@ func _ready() -> void:
 
 func on_script_received(text: String) -> void:
 	var title: String = text.get_slice('\n', 0)
-	add_script([title, text.trim_prefix(title).strip_edges()])
+	var script: String = text.trim_prefix(title).strip_edges()
 
-
-func add_script(script: PackedStringArray) -> void:
-	if script[1].is_empty():
+	if title.is_empty() and script.is_empty():
 		return
-	if script[0].is_empty():
-		script[0] = "New script"
-	scripts.push_front(script)
+	while scripts.size() >= 10:
+		scripts.remove_at(0)
+	scripts.append([title, script])
+
 	_save_to_disk()
 	scripts_updated.emit()
+	script_received.emit(scripts.size() - 1)
 
 
-func update_script(old_script: PackedStringArray, new_script: PackedStringArray) -> void:
-	if new_script[1].is_empty():
-		return delete_script(old_script[0])
-	var index: int = scripts.find_custom(_find_script.bind(old_script[0]))
-	scripts[index] = new_script
-	_save_to_disk()
-	scripts_updated.emit()
-
-
-func delete_script(title: String) -> void:
-	var index: int = scripts.find_custom(_find_script.bind(title))
+func delete_script(index: int) -> void:
 	scripts.remove_at(index)
 	_save_to_disk()
 	scripts_updated.emit()
@@ -56,3 +43,7 @@ func _save_to_disk() -> void:
 
 func _find_script(script: PackedStringArray, title: String) -> bool:
 	return script[0] == title
+
+
+func _add_from_clipboard() -> void:
+	on_script_received("Clipboard\n" + DisplayServer.clipboard_get())

@@ -1,16 +1,17 @@
 extends Node
-
+# TODO: Error handling
 
 var server: TCPServer = TCPServer.new()
 var clients: Array[StreamPeerTCP] = []
-var client_buffers: Dictionary[StreamPeerTCP, String] = {}
+var client_buffers: Dictionary[StreamPeerTCP, String] = { }
 var udp_server: UDPServer = UDPServer.new()
 
 
-
 func _ready() -> void:
-	if server.listen(4242): printerr("Server: Failed to start TCP server")
-	if udp_server.listen(4243): printerr("Server: Failed to start UDP server")
+	if server.listen(4242):
+		printerr("Server: Failed to start TCP server")
+	if udp_server.listen(4243):
+		printerr("Server: Failed to start UDP server")
 
 
 func _process(_delta: float) -> void:
@@ -26,8 +27,7 @@ func _process(_delta: float) -> void:
 		clients.append(peer)
 		client_buffers[peer] = ""
 
-	for i: int in range(clients.size() - 1, -1, -1):
-		var client: StreamPeerTCP = clients[i]
+	for client: StreamPeerTCP in clients:
 		_err = client.poll()
 		if client.get_available_bytes() > 0:
 			client_buffers[client] += client.get_utf8_string(client.get_available_bytes())
@@ -37,4 +37,4 @@ func _process(_delta: float) -> void:
 			if client_buffers[client].length() > 0:
 				ScriptHandler.on_script_received(client_buffers[client])
 			_err = client_buffers.erase(client)
-			clients.remove_at(i)
+			clients.remove_at(clients.find(client))

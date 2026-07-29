@@ -18,7 +18,7 @@ run/main_scene="uid://b0cm4tcthothq"
 run/print_header=false
 config/use_custom_user_dir=true
 config/custom_user_dir_name="teledot"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 run/low_processor_mode=true
 boot_splash/show_image=false
 boot_splash/stretch_mode=4
@@ -42,11 +42,8 @@ gdscript/warnings/return_value_discarded=1
 
 [display]
 
-window/size/viewport_width=648
-window/size/viewport_height=1152
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=5
 window/ios/hide_home_indicator=false
 window/ios/hide_status_bar=false
 window/ios/suppress_ui_gesture=false
