@@ -36,5 +36,6 @@ func _process(_delta: float) -> void:
 		if status not in [StreamPeerTCP.STATUS_CONNECTED, StreamPeerTCP.STATUS_CONNECTING]:
 			if client_buffers[client].length() > 0:
 				ScriptHandler.on_script_received(client_buffers[client])
+				continue
 			_err = client_buffers.erase(client)
 			clients.remove_at(clients.find(client))

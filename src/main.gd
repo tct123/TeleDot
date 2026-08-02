@@ -3,6 +3,7 @@ extends Control
 @export var teleprompter_bg: ColorRect
 @export var teleprompter_margin: MarginContainer
 @export var teleprompter_scroll: ScrollContainer
+@export var teleprompter_vbox: VBoxContainer
 @export var teleprompter_label: RichTextLabel
 
 @export_category("Script controls")
@@ -17,7 +18,8 @@ extends Control
 @export var slider_font_size: HSlider
 @export var slider_scroll_speed: HSlider
 @export var slider_prompt_width: HSlider
-@export var mirror: CheckButton
+@export var hmirror: CheckButton
+@export var vmirror: CheckButton
 
 var is_playing: bool = false
 var current_scroll: float = 0.0
@@ -35,12 +37,13 @@ func _ready() -> void:
 	slider_font_size.value = Settings.font_size
 	slider_scroll_speed.value = Settings.scroll_speed
 	slider_prompt_width.value = Settings.prompt_width
-	mirror.button_pressed = Settings.mirror
+	hmirror.button_pressed = Settings.h_mirror
+	vmirror.button_pressed = Settings.v_mirror
 
 	_update_font_size(Settings.font_size)
 	_on_scroll_speed_h_slider_value_changed(Settings.scroll_speed)
 	_update_prompt_width(Settings.prompt_width)
-	_update_mirror(Settings.mirror)
+	_update_mirror(Settings.h_mirror, Settings.v_mirror)
 
 	hide_settings(true)
 	hide_scripts(false)
@@ -178,19 +181,21 @@ func _update_prompt_width(value: int) -> void:
 
 # -- Mirror setting --
 
-func _on_mirror_check_button_toggled(toggled_on: bool) -> void:
-	Settings.mirror = toggled_on
+func _on_hmirror_check_button_toggled(toggled_on: bool) -> void:
+	Settings.h_mirror = toggled_on
 	Settings.save_settings()
-	_update_mirror(toggled_on)
+	_update_mirror(toggled_on, Settings.v_mirror)
 
 
-func _update_mirror(toggled_on: bool) -> void:
-	if toggled_on:
-		teleprompter_margin.scale.x = -1
-		teleprompter_margin.pivot_offset.x = get_viewport_rect().size.x / 2.0
-	else:
-		teleprompter_margin.scale.x = 1
-		teleprompter_margin.pivot_offset.x = get_viewport_rect().size.x / 2.0
+func _on_vmirror_check_button_toggled(toggled_on: bool) -> void:
+	Settings.v_mirror = toggled_on
+	Settings.save_settings()
+	_update_mirror(Settings.h_mirror, toggled_on)
+
+
+func _update_mirror(horizontal: bool, vertical: bool) -> void:
+	teleprompter_vbox.offset_transform_scale.x = -1 if horizontal else 1
+	teleprompter_vbox.offset_transform_scale.y = -1 if vertical else 1
 
 
 # -- Visibility --
@@ -198,6 +203,7 @@ func _update_mirror(toggled_on: bool) -> void:
 func hide_settings(value: bool) -> void:
 	vbox_settings.visible = !value
 	button_show_settings.visible = value
+	get_viewport().set_input_as_handled()
 
 
 func hide_scripts(value: bool) -> void:
@@ -206,3 +212,4 @@ func hide_scripts(value: bool) -> void:
 	# 'hide scripts' button
 	(vbox_scripts.get_parent() as VBoxContainer).visible = !value
 	button_show_scripts.visible = value
+	get_viewport().set_input_as_handled()

@@ -2,28 +2,37 @@
 
 [ext_resource type="Script" uid="uid://capl57h1y8m1h" path="res://main.gd" id="1_ig7tw"]
 
-[node name="Main" type="Control" unique_id=695036103 node_paths=PackedStringArray("button_hide_scripts", "button_show_scripts", "vbox_scripts", "teleprompter_bg", "teleprompter_margin", "teleprompter_scroll", "teleprompter_label", "button_hide_settings", "button_show_settings", "vbox_settings", "slider_font_size", "slider_scroll_speed", "slider_prompt_width", "mirror")]
+[sub_resource type="Theme" id="Theme_naw02"]
+default_base_scale = 1.0
+default_font_size = 25
+
+[node name="Main" type="Control" unique_id=695036103 node_paths=PackedStringArray("teleprompter_bg", "teleprompter_margin", "teleprompter_scroll", "teleprompter_vbox", "teleprompter_label", "button_hide_scripts", "button_show_scripts", "vbox_scripts", "button_hide_settings", "button_show_settings", "vbox_settings", "slider_font_size", "slider_scroll_speed", "slider_prompt_width", "hmirror", "vmirror")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = SubResource("Theme_naw02")
 script = ExtResource("1_ig7tw")
-button_hide_scripts = NodePath("HBox/ScriptsVBoxContainer/HideScriptsButton")
-button_show_scripts = NodePath("HBox/ShowScriptsButton")
-vbox_scripts = NodePath("HBox/ScriptsVBoxContainer/ScriptsVBox")
 teleprompter_bg = NodePath("BackgroundColor")
 teleprompter_margin = NodePath("PromptMargin")
 teleprompter_scroll = NodePath("PromptMargin/ScrollContainer")
-teleprompter_label = NodePath("PromptMargin/ScrollContainer/VBoxContainer/TeleprompterLabel")
+teleprompter_vbox = NodePath("PromptMargin/ScrollContainer/PromptVBox")
+teleprompter_label = NodePath("PromptMargin/ScrollContainer/PromptVBox/TeleprompterLabel")
+button_hide_scripts = NodePath("HBox/ScriptsVBoxContainer/HideScriptsButton")
+button_show_scripts = NodePath("HBox/ShowScriptsButton")
+vbox_scripts = NodePath("HBox/ScriptsVBoxContainer/ScriptsVBox")
 button_hide_settings = NodePath("HBox/SettingsVBoxContainer/HideSettingsButton")
 button_show_settings = NodePath("HBox/ShowSettingsButton")
 vbox_settings = NodePath("HBox/SettingsVBoxContainer")
 slider_font_size = NodePath("HBox/SettingsVBoxContainer/SettingsVBox/FontSizeHSlider")
 slider_scroll_speed = NodePath("HBox/SettingsVBoxContainer/SettingsVBox/ScrollSpeedHSlider")
 slider_prompt_width = NodePath("HBox/SettingsVBoxContainer/SettingsVBox/PromptWidthHSlider")
-mirror = NodePath("HBox/SettingsVBoxContainer/SettingsVBox/MirrorCheckButton")
+hmirror = NodePath("HBox/SettingsVBoxContainer/SettingsVBox/HMirrorCheckButton")
+vmirror = NodePath("HBox/SettingsVBoxContainer/SettingsVBox/VMirrorCheckButton")
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=463823076]
 layout_mode = 1
@@ -52,18 +61,19 @@ mouse_filter = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PromptMargin/ScrollContainer" unique_id=1692374920]
+[node name="PromptVBox" type="VBoxContainer" parent="PromptMargin/ScrollContainer" unique_id=1692374920]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+offset_transform_enabled = true
 mouse_filter = 2
 
-[node name="TopSpacer" type="Control" parent="PromptMargin/ScrollContainer/VBoxContainer" unique_id=1102051129]
+[node name="TopSpacer" type="Control" parent="PromptMargin/ScrollContainer/PromptVBox" unique_id=1102051129]
 custom_minimum_size = Vector2(0, 450)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TeleprompterLabel" type="RichTextLabel" parent="PromptMargin/ScrollContainer/VBoxContainer" unique_id=907004899]
+[node name="TeleprompterLabel" type="RichTextLabel" parent="PromptMargin/ScrollContainer/PromptVBox" unique_id=907004899]
 layout_mode = 2
 mouse_filter = 2
 bbcode_enabled = true
@@ -71,18 +81,21 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
-[node name="BottomSpacer" type="Control" parent="PromptMargin/ScrollContainer/VBoxContainer" unique_id=862533388]
+[node name="BottomSpacer" type="Control" parent="PromptMargin/ScrollContainer/PromptVBox" unique_id=862533388]
 custom_minimum_size = Vector2(0, 450)
 layout_mode = 2
 mouse_filter = 2
 
 [node name="HBox" type="HBoxContainer" parent="." unique_id=103052233]
-layout_mode = 0
-offset_left = 7.0
-offset_right = 1145.0
-offset_bottom = 641.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="SettingsVBoxContainer" type="VBoxContainer" parent="HBox" unique_id=994944571]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 30
@@ -90,7 +103,6 @@ alignment = 2
 
 [node name="SettingsVBox" type="GridContainer" parent="HBox/SettingsVBoxContainer" unique_id=1362096976]
 modulate = Color(1, 1, 1, 0.6666667)
-custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
@@ -103,7 +115,7 @@ text = "Size"
 [node name="FontSizeHSlider" type="HSlider" parent="HBox/SettingsVBoxContainer/SettingsVBox" unique_id=557475392]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 3
 size_flags_vertical = 4
 min_value = 20.0
 max_value = 80.0
@@ -121,7 +133,7 @@ text = "Speed"
 [node name="ScrollSpeedHSlider" type="HSlider" parent="HBox/SettingsVBoxContainer/SettingsVBox" unique_id=528818966]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 3
 size_flags_vertical = 4
 min_value = 1.0
 max_value = 10.0
@@ -139,7 +151,7 @@ text = "Width"
 [node name="PromptWidthHSlider" type="HSlider" parent="HBox/SettingsVBoxContainer/SettingsVBox" unique_id=1950188828]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 3
 size_flags_vertical = 4
 min_value = 5.0
 step = 5.0
@@ -148,11 +160,17 @@ tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
 
-[node name="MirrorCheckButton" type="CheckButton" parent="HBox/SettingsVBoxContainer/SettingsVBox" unique_id=1804621725]
+[node name="HMirrorCheckButton" type="CheckButton" parent="HBox/SettingsVBoxContainer/SettingsVBox" unique_id=1804621725]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-text = "Mirror"
+text = "Horizontal"
+
+[node name="VMirrorCheckButton" type="CheckButton" parent="HBox/SettingsVBoxContainer/SettingsVBox" unique_id=154228164]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Vertical"
 
 [node name="HideSettingsButton" type="Button" parent="HBox/SettingsVBoxContainer" unique_id=1913560695]
 modulate = Color(1, 1, 1, 0.7058824)
@@ -199,7 +217,8 @@ text = "Hide scripts"
 [connection signal="value_changed" from="HBox/SettingsVBoxContainer/SettingsVBox/FontSizeHSlider" to="." method="_on_font_size_h_slider_value_changed"]
 [connection signal="value_changed" from="HBox/SettingsVBoxContainer/SettingsVBox/ScrollSpeedHSlider" to="." method="_on_scroll_speed_h_slider_value_changed"]
 [connection signal="value_changed" from="HBox/SettingsVBoxContainer/SettingsVBox/PromptWidthHSlider" to="." method="_on_prompt_width_h_slider_value_changed"]
-[connection signal="toggled" from="HBox/SettingsVBoxContainer/SettingsVBox/MirrorCheckButton" to="." method="_on_mirror_check_button_toggled"]
+[connection signal="toggled" from="HBox/SettingsVBoxContainer/SettingsVBox/HMirrorCheckButton" to="." method="_on_hmirror_check_button_toggled"]
+[connection signal="toggled" from="HBox/SettingsVBoxContainer/SettingsVBox/VMirrorCheckButton" to="." method="_on_vmirror_check_button_toggled"]
 [connection signal="pressed" from="HBox/SettingsVBoxContainer/HideSettingsButton" to="." method="hide_settings" binds= [true]]
 [connection signal="pressed" from="HBox/ShowSettingsButton" to="." method="hide_settings" binds= [false]]
 [connection signal="pressed" from="HBox/ShowScriptsButton" to="." method="hide_scripts" binds= [false]]
